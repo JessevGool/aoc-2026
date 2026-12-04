@@ -1,17 +1,17 @@
 use std::{collections::HashMap, fmt::DebugList};
 
 use anyhow::Result;
-use aoc_2026::{input_path, lines, read_to_string};
+use aoc_2026::{lines, read_input, timed_part};
 
 fn main() -> Result<()> {
-    let input = read_to_string(input_path(1))?;
+    let input = read_input!()?;
 
-    println!("Part 1: {}", part1(&input)?);
-    println!("Part 2: {}", part2(&input)?);
+    timed_part("Part 1", || part1(&input))?;
+    timed_part("Part 2", || part2(&input))?;
     Ok(())
 }
 
-fn part1(input: &str) -> Result<i32> {
+pub fn part1(input: &str) -> Result<i32> {
     let sequence = lines(input);
     let mut counts: HashMap<&str, usize> = HashMap::new();
     for step in sequence {
@@ -30,7 +30,7 @@ fn part1(input: &str) -> Result<i32> {
 
     Ok(product as i32)
 }
-fn part2(input: &str) -> Result<i32> {
+pub fn part2(input: &str) -> Result<i32> {
         let sequence = lines(input);
     let mut counts: HashMap<&str, usize> = HashMap::new();
     for step in sequence {

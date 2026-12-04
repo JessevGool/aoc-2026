@@ -1,7 +1,7 @@
 use std::{collections::{HashMap, HashSet}, fmt::DebugList};
 
 use anyhow::Result;
-use aoc_2026::{input_path, lines, read_to_string};
+use aoc_2026::{lines, read_input, timed_part};
 
 /**
  * # is a tree, . is ground
@@ -36,14 +36,14 @@ fn parse_grid(input: &str) -> Vec<Vec<Tile>> {
         .collect()
 }
 fn main() -> Result<()> {
-    let input = read_to_string(input_path(3))?;
+    let input = read_input!()?;
 
-    println!("Part 1: {}", part1(&input)?);
-    println!("Part 2: {}", part2(&input)?);
+    timed_part("Part 1", || part1(&input))?;
+    timed_part("Part 2", || part2(&input))?;
     Ok(())
 }
 
-fn part1(input: &str) -> Result<i32> {
+pub fn part1(input: &str) -> Result<i32> {
     let mut squares: Vec<Square> = Vec::new();
     let grid = parse_grid(input);
     for i in 0..grid.len() {
@@ -72,7 +72,7 @@ fn part1(input: &str) -> Result<i32> {
     Ok(squares.len() as i32)
 }
 
-fn part2(input: &str) -> Result<i32> {
+pub fn part2(input: &str) -> Result<i32> {
     let grid = parse_grid(input);
     let mut trees = Vec::new();
 

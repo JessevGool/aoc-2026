@@ -1,12 +1,12 @@
 use anyhow::Result;
-use aoc_2026::{input_path, read_to_string};
+use aoc_2026::{read_input, timed_part};
 use std::{collections::HashMap, fmt::DebugList};
 
 fn main() -> Result<()> {
-    let input = read_to_string(input_path(2))?;
+    let input = read_input!()?;
 
-    println!("Part 1: {}", part1(&input)?);
-    println!("Part 2: {}", part2(&input)?);
+    timed_part("Part 1", || part1(&input))?;
+    timed_part("Part 2", || part2(&input))?;
     Ok(())
 }
 
@@ -16,7 +16,7 @@ fn main() -> Result<()> {
  * A robot with program vbgyor would travel a total distance of 30.
  * A robot with program vvvvvv would travel a total distance of 35.
  */
-fn part1(input: &str) -> Result<i32> {
+pub fn part1(input: &str) -> Result<i32> {
     let pattern = "roygbv";
     let mut current = 0;
     let mut distance = 0;
@@ -32,7 +32,7 @@ fn part1(input: &str) -> Result<i32> {
 
     Ok(distance as i32)
 }
-fn part2(input: &str) -> Result<i32> {
+pub fn part2(input: &str) -> Result<i32> {
     let pattern = "roygbv";
     let sort_order = "rvbgyo";
 
